@@ -1,0 +1,1398 @@
+/* ==========================================================================
+   Bizim Aralığımız — Stil Dosyası
+   Saf CSS, harici kütüphane veya harici font yok.
+   Renk paleti: Kokina kırmızısı, koyu yeşil, krem, yumuşak altın, gece mavisi.
+   ========================================================================== */
+
+:root {
+  /* Temel tipografi (sistem fontları) */
+  --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua",
+    Palatino, "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  /* Ortak marka renkleri */
+  --kokina: #a81d34;
+  --kokina-bright: #d93b55;
+  --kokina-soft: #f09aa8;
+  --pine-leaf: #1b3d30;
+  --pine-leaf-soft: #265341;
+  --pine-accent: #3d755e;
+  --cream: #f7f2e9;
+  --gold: #d6b472;
+
+  /* Gece Mavisi (Varsayılan Koyu Tema) */
+  --bg: #0a1220;
+  --bg-radial: #132138;
+  --surface: #101b2e;
+  --surface-border: rgba(214, 180, 114, 0.2);
+  --divider: rgba(247, 242, 233, 0.12);
+  --header-bg: rgba(10, 18, 32, 0.76);
+
+  --text-primary: #f6f0e6;
+  --text-secondary: #cbc4b8;
+  --text-muted: #989796;
+  --accent-text: #e3c282;
+
+  /* SVG sahne değişkenleri */
+  --scene-bg: #0c1627;
+  --scene-bg-soft: #101c31;
+  --scene-bg-pine: #0e1e1c;
+  --scene-border: rgba(214, 180, 114, 0.2);
+  --scene-glow-gold: #d6b472;
+  --horizon-back: #112237;
+  --horizon-front: #08101c;
+  --silhouette-fill: #243652;
+  --city-fill: #070d18;
+
+  /* Takvim SVG renkleri (Gece teması) */
+  --cal-surface: #15233b;
+  --cal-border: rgba(246, 240, 230, 0.18);
+  --cal-header: #1c382e;
+  --cal-header-text: #e8e0d2;
+  --cal-num: #f6f0e6;
+  --cal-sub: #a9a49c;
+
+  /* Etkileşim & geçiş */
+  --ease-calm: cubic-bezier(0.16, 1, 0.3, 1);
+  --focus-ring: #e3c282;
+}
+
+/* Açık Tema — Krem Kış Defteri */
+[data-theme="light"] {
+  --bg: #f8f4ec;
+  --bg-radial: #f0e8da;
+  --surface: #f2ece1;
+  --surface-border: rgba(24, 53, 42, 0.15);
+  --divider: rgba(20, 33, 48, 0.12);
+  --header-bg: rgba(248, 244, 236, 0.84);
+
+  --text-primary: #142130;
+  --text-secondary: #2f423b;
+  --text-muted: #5a6560;
+  --accent-text: #8c6928;
+  --kokina-soft: #9e1b32;
+
+  /* Açık temada SVG sahneleri zarif baskı/çerçeve gece levhası gibi durur */
+  --scene-bg: #0e182a;
+  --scene-bg-soft: #142138;
+  --scene-bg-pine: #112520;
+  --scene-border: rgba(20, 33, 48, 0.16);
+  --horizon-back: #162a42;
+  --horizon-front: #091220;
+  --silhouette-fill: #2a3e5e;
+  --city-fill: #08101c;
+
+  /* Takvim SVG renkleri (Krem teması) */
+  --cal-surface: #f8f4ec;
+  --cal-border: rgba(24, 53, 42, 0.25);
+  --cal-header: #1a3b2e;
+  --cal-header-text: #f8f4ec;
+  --cal-num: #142130;
+  --cal-sub: #4e5d56;
+
+  --focus-ring: #9e1b32;
+}
+
+/* ==========================================================================
+   Temel Sıfırlama ve Sayfa Düzeni
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (min-height: 700px) and (min-width: 640px) {
+  html {
+    scroll-snap-type: y mandatory;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  color: var(--text-primary);
+  background: radial-gradient(
+      ellipse 80% 55% at 50% 0%,
+      var(--bg-radial) 0%,
+      var(--bg) 72%
+    )
+    fixed;
+  overflow-x: clip;
+  transition: background-color 220ms var(--ease-calm),
+    color 220ms var(--ease-calm);
+}
+
+[data-theme="dark"] body {
+  letter-spacing: 0.008em;
+}
+
+/* Erişilebilirlik: İçeriğe atla bağlantısı */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--kokina);
+  color: #f9f5ee;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: top 160ms var(--ease-calm);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Minimal Sağ Üst Tema Değiştirici
+   ========================================================================== */
+
+.theme-corner {
+  position: fixed;
+  top: 14px;
+  right: clamp(14px, 3vw, 28px);
+  z-index: 40;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--surface-border);
+  border-radius: 6px;
+  background: var(--header-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease-calm),
+    background-color 160ms var(--ease-calm),
+    color 160ms var(--ease-calm);
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent-text);
+  background: var(--surface);
+}
+
+/* Tema ikonları */
+[data-theme="dark"] .icon-sun {
+  display: inline-block;
+}
+[data-theme="dark"] .icon-moon {
+  display: none;
+}
+[data-theme="light"] .icon-sun {
+  display: none;
+}
+[data-theme="light"] .icon-moon {
+  display: inline-block;
+}
+
+/* ==========================================================================
+   İlerleme Noktaları (Mobilde altta yatay, Masaüstünde sağda dikey)
+   ========================================================================== */
+
+.progress-nav {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 35;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--header-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--divider);
+}
+
+.progress-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 2px;
+}
+
+.progress-dot {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-dot::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--text-muted);
+  opacity: 0.45;
+  transition: transform 200ms var(--ease-calm),
+    background-color 200ms var(--ease-calm),
+    opacity 200ms var(--ease-calm),
+    width 200ms var(--ease-calm),
+    height 200ms var(--ease-calm);
+}
+
+.progress-dot:hover::after {
+  opacity: 0.85;
+  background: var(--accent-text);
+}
+
+.progress-dot.is-active::after {
+  width: 18px;
+  background: var(--kokina-bright);
+  opacity: 1;
+}
+
+/* Masaüstü: Sağ kenarda zarif dikey ray */
+@media (min-width: 820px) {
+  .progress-nav {
+    top: 50%;
+    bottom: auto;
+    left: auto;
+    right: 22px;
+    transform: translateY(-50%);
+    padding: 8px 4px;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: none;
+  }
+
+  .progress-list {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .progress-dot {
+    width: 32px;
+    height: 30px;
+  }
+
+  .progress-dot.is-active::after {
+    width: 7px;
+    height: 20px;
+  }
+}
+
+/* ==========================================================================
+   Tam Ekran Hikâye Bölümleri (Scroll-Snap)
+   ========================================================================== */
+
+.story-main {
+  width: 100%;
+}
+
+.screen {
+  min-height: 100svh;
+  min-height: 100dvh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px clamp(16px, 5vw, 48px) 64px;
+  position: relative;
+}
+
+@media (min-width: 820px) {
+  .screen {
+    padding: 56px 72px 48px;
+  }
+}
+
+.screen-inner {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Giriş Ekranı (Hero) ve Zaman Paneli
+   ========================================================================== */
+
+.hero-inner {
+  max-width: 720px;
+}
+
+.hero-emblem {
+  margin-bottom: 10px;
+  line-height: 0;
+}
+
+.editorial-meta {
+  margin: 0 0 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 5.5vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.hero-subtitle {
+  margin: 10px 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.12rem, 2.4vw, 1.45rem);
+  color: var(--accent-text);
+  text-wrap: balance;
+}
+
+.hero-lead {
+  margin: 18px 0 0;
+  max-width: 54ch;
+  font-size: clamp(0.95rem, 1.8vw, 1.04rem);
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+/* Zaman Paneli — Tek katmanlı mimari çerçeve */
+.time-panel {
+  width: 100%;
+  max-width: 640px;
+  margin-top: clamp(22px, 3.6vh, 36px);
+  padding: clamp(18px, 3vw, 28px) clamp(16px, 3.5vw, 32px);
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.time-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.time-label {
+  margin: 0;
+  font-size: clamp(0.86rem, 1.6vw, 0.96rem);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.elapsed-highlight {
+  display: inline-block;
+  margin-left: 6px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.6vw, 1.5rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.time-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--divider);
+}
+
+.countdown-grid {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: clamp(8px, 2.2vw, 18px);
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 52px;
+}
+
+.countdown-number {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 4.4vw, 2.35rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-caption {
+  margin-top: 4px;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+.countdown-sep {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 3vw, 1.8rem);
+  color: var(--accent-text);
+  opacity: 0.75;
+  transform: translateY(-8px);
+}
+
+.reunion-celebration {
+  margin: 4px 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 3.6vw, 2.1rem);
+  color: var(--kokina-bright);
+  font-weight: 500;
+}
+
+.scroll-cue {
+  margin-top: clamp(22px, 3.6vh, 34px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 180ms var(--ease-calm),
+    background-color 180ms var(--ease-calm),
+    transform 180ms var(--ease-calm);
+}
+
+.scroll-cue:hover {
+  border-color: var(--accent-text);
+  background: rgba(214, 180, 114, 0.09);
+  transform: translateY(2px);
+}
+
+/* ==========================================================================
+   Söz Bölümleri: Başlık, Sahne, Alıntı, Not ve Geçiş Cümlesi
+   ========================================================================== */
+
+.chapter-kicker {
+  margin: 0 0 16px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.scene-stage {
+  margin: 0;
+  width: 100%;
+  max-width: 640px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--scene-border);
+  line-height: 0;
+}
+
+.scene-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 640 / 280;
+}
+
+.story-quote {
+  margin: clamp(20px, 3.2vh, 32px) 0 0;
+  max-width: 28ch;
+  font-family: var(--font-serif);
+  font-size: clamp(1.32rem, 3.2vw, 2.08rem);
+  font-weight: 400;
+  line-height: 1.42;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.story-note {
+  margin: 14px 0 0;
+  max-width: 54ch;
+  font-size: clamp(0.88rem, 1.7vw, 0.96rem);
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.transition-kicker {
+  margin: clamp(18px, 3vh, 28px) 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--divider);
+  width: min(100%, 420px);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.88rem, 1.65vw, 0.98rem);
+  color: var(--accent-text);
+  text-wrap: balance;
+}
+
+.reunion-countdown-echo {
+  margin: 14px 0 0;
+  font-size: 0.86rem;
+  color: var(--accent-text);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.closing-line {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--divider);
+  width: min(100%, 460px);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.02rem, 2.1vw, 1.2rem);
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.story-footer {
+  margin-top: 18px;
+}
+
+.back-to-top {
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 160ms var(--ease-calm),
+    border-color 160ms var(--ease-calm);
+}
+
+.back-to-top:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-text);
+}
+
+/* ==========================================================================
+   Söz Ekranları (soz-1 .. soz-7) Fade-In / Fade-Out Geçiş Animasyonları
+   ========================================================================== */
+
+@keyframes screenFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes screenFadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.985);
+  }
+}
+
+html.js-ready .screen[id^="soz-"] .screen-inner {
+  will-change: opacity, transform;
+  transition: opacity 760ms var(--ease-calm),
+    transform 820ms var(--ease-calm);
+}
+
+html.js-ready .screen[id^="soz-"]:not(.is-visible) .screen-inner {
+  opacity: 0;
+  transform: translateY(20px) scale(0.985);
+  pointer-events: none;
+}
+
+html.js-ready .screen[id^="soz-"].is-leaving .screen-inner {
+  animation: screenFadeOut 540ms var(--ease-calm) both;
+  pointer-events: none;
+}
+
+html.js-ready .screen[id^="soz-"].is-visible .screen-inner {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  animation: screenFadeIn 820ms var(--ease-calm) both;
+}
+
+/* ==========================================================================
+   Yumuşak Belirme (Progressive Enhancement: js-ready aktifken çalışır)
+   ========================================================================== */
+
+html.js-ready .screen:not(.is-visible) .reveal-item {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.reveal-item {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 720ms var(--ease-calm),
+    transform 720ms var(--ease-calm);
+}
+
+.reveal-item:nth-of-type(2) {
+  transition-delay: 140ms;
+}
+
+.reveal-item:nth-of-type(3) {
+  transition-delay: 260ms;
+}
+
+.reveal-item:nth-of-type(4) {
+  transition-delay: 360ms;
+}
+
+/* ==========================================================================
+   Bölüm 1 Animasyonu: Yıldızların Birleşmesi & Kayan Yıldız
+   ========================================================================== */
+
+.twinkle {
+  animation: twinklePulse 4.6s ease-in-out infinite;
+}
+.t-2 {
+  animation-delay: 1.1s;
+}
+.t-3 {
+  animation-delay: 2.3s;
+}
+.t-4 {
+  animation-delay: 3.4s;
+}
+
+.star-left {
+  transform: translate(-142px, -16px);
+  opacity: 0.72;
+  transition: transform 2.4s var(--ease-calm) 0.15s, opacity 1.5s ease;
+}
+
+.star-right {
+  transform: translate(142px, 16px);
+  opacity: 0.72;
+  transition: transform 2.4s var(--ease-calm) 0.15s, opacity 1.5s ease;
+}
+
+.star-orbit-left,
+.star-orbit-right {
+  opacity: 0;
+  transition: opacity 1.6s ease 0.35s;
+}
+
+.destiny-beam {
+  opacity: 0;
+  transition: opacity 1.8s ease 1.15s;
+}
+
+.star-union-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.35);
+  opacity: 0;
+  transition: transform 2.1s var(--ease-calm) 1.05s, opacity 1.9s ease 1.05s;
+}
+
+.star-union-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.45);
+  opacity: 0;
+  transition: transform 2.2s var(--ease-calm) 1.2s, opacity 1.8s ease 1.2s;
+}
+
+.screen-stars.is-visible .star-left,
+.screen-stars.is-visible .star-right {
+  transform: translate(0, 0);
+  opacity: 1;
+}
+
+.screen-stars.is-visible .star-orbit-left,
+.screen-stars.is-visible .star-orbit-right {
+  opacity: 0.42;
+}
+
+.screen-stars.is-visible .destiny-beam {
+  opacity: 0.88;
+}
+
+.screen-stars.is-visible .star-union-halo {
+  transform: scale(1);
+  opacity: 0.96;
+}
+
+.screen-stars.is-visible .star-union-ring {
+  transform: scale(1);
+  opacity: 0.52;
+}
+
+.shooting-star {
+  opacity: 0;
+}
+
+.screen-stars.is-visible .shooting-star {
+  animation: shootingArc 7.2s ease-out infinite 1.2s;
+}
+
+@keyframes twinklePulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes shootingArc {
+  0% {
+    opacity: 0;
+    transform: translate(-48px, -22px);
+  }
+  8% {
+    opacity: 0.92;
+  }
+  24% {
+    opacity: 0;
+    transform: translate(188px, 84px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(188px, 84px);
+  }
+}
+
+/* ==========================================================================
+   Bölüm 2 Animasyonu: Süzülen Yapraklar & Saçtaki Çiçek Tacı Işık Halkası
+   ========================================================================== */
+
+.hair-line {
+  stroke-dasharray: 460;
+  stroke-dashoffset: 460;
+  transition: stroke-dashoffset 2s var(--ease-calm) 0.1s;
+}
+
+.crown-stem {
+  stroke-dasharray: 340;
+  stroke-dashoffset: 340;
+  transition: stroke-dashoffset 1.9s var(--ease-calm) 0.25s;
+}
+
+.crown-stem-2 {
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  transition: stroke-dashoffset 1.8s var(--ease-calm) 0.45s;
+}
+
+.crown-leaf {
+  opacity: 0;
+  transition: opacity 1.15s ease 0.8s;
+}
+
+.crown-blossom {
+  opacity: 0;
+  transition: opacity 1.25s ease 1s;
+}
+
+.crown-spark {
+  opacity: 0;
+  transition: opacity 1.2s ease 1.25s;
+}
+
+.screen-floral.is-visible .hair-line,
+.screen-floral.is-visible .crown-stem,
+.screen-floral.is-visible .crown-stem-2 {
+  stroke-dashoffset: 0;
+}
+
+.screen-floral.is-visible .crown-leaf,
+.screen-floral.is-visible .crown-blossom {
+  opacity: 1;
+}
+
+.screen-floral.is-visible .crown-spark {
+  opacity: 0.9;
+  animation: twinklePulse 3.8s ease-in-out infinite 1.3s;
+}
+
+.floral-ring-outer {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.screen-floral.is-visible .floral-ring-outer {
+  animation: slowSpin 42s linear infinite;
+}
+
+.screen-floral.is-visible .floral-aura-glow {
+  animation: softBreath 5.2s ease-in-out infinite;
+}
+
+.petal {
+  opacity: 0;
+}
+
+.screen-floral.is-visible .p-1 {
+  animation: petalDrift 8.5s ease-in-out infinite;
+}
+.screen-floral.is-visible .p-2 {
+  animation: petalDrift 9.8s ease-in-out infinite 1.4s;
+}
+.screen-floral.is-visible .p-3 {
+  animation: petalDriftAlt 9.2s ease-in-out infinite 0.7s;
+}
+.screen-floral.is-visible .p-4 {
+  animation: petalDriftAlt 10.4s ease-in-out infinite 2.2s;
+}
+.screen-floral.is-visible .p-5 {
+  animation: petalDrift 8.8s ease-in-out infinite 3.1s;
+}
+.screen-floral.is-visible .p-6 {
+  animation: petalDriftAlt 9.4s ease-in-out infinite 1.9s;
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes softBreath {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes petalDrift {
+  0% {
+    opacity: 0;
+    transform: translate(0, -18px) rotate(0deg);
+  }
+  18% {
+    opacity: 0.78;
+  }
+  82% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(42px, 190px) rotate(68deg);
+  }
+}
+
+@keyframes petalDriftAlt {
+  0% {
+    opacity: 0;
+    transform: translate(0, -14px) rotate(0deg);
+  }
+  18% {
+    opacity: 0.76;
+  }
+  82% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-38px, 184px) rotate(-62deg);
+  }
+}
+
+/* ==========================================================================
+   Bölüm 3 Animasyonu: Kokina Dalları & Sabit Kalan Tek Dilek Işığı
+   ========================================================================== */
+
+.kokina-left {
+  transform-origin: 28px 278px;
+}
+.kokina-right {
+  transform-origin: 612px 278px;
+}
+
+.screen-kokina.is-visible .kokina-left {
+  animation: branchSway 6.5s ease-in-out infinite;
+}
+.screen-kokina.is-visible .kokina-right {
+  animation: branchSwayAlt 6.8s ease-in-out infinite;
+}
+
+.wish-orb {
+  opacity: 0;
+}
+
+.screen-kokina.is-visible .w-1 {
+  animation: wishRise 6.8s ease-out infinite;
+}
+.screen-kokina.is-visible .w-2 {
+  animation: wishRise 7.6s ease-out infinite 1.3s;
+}
+.screen-kokina.is-visible .w-3 {
+  animation: wishRise 6.4s ease-out infinite 2.4s;
+}
+.screen-kokina.is-visible .w-4 {
+  animation: wishRise 7.2s ease-out infinite 0.8s;
+}
+.screen-kokina.is-visible .w-5 {
+  animation: wishRise 8.1s ease-out infinite 2.1s;
+}
+.screen-kokina.is-visible .w-6 {
+  animation: wishRise 6.9s ease-out infinite 3.3s;
+}
+
+/* Diğerlerinden ayrılıp sabit kalan tek dilek ışığı */
+.wish-chosen {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: translateY(96px) scale(0.72);
+  opacity: 0.15;
+  transition: transform 2.4s var(--ease-calm) 0.25s, opacity 1.8s ease 0.25s;
+}
+
+.screen-kokina.is-visible .wish-chosen {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+@keyframes branchSway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes branchSwayAlt {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-1.6deg);
+  }
+}
+
+@keyframes wishRise {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.7);
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-185px) scale(0.5);
+  }
+}
+
+/* ==========================================================================
+   Bölüm 4 Animasyonu: Spot Işığı & Hafifçe Açılan Tek Gül
+   ========================================================================== */
+
+.rose-spotlight {
+  opacity: 0.18;
+  transition: opacity 1.8s var(--ease-calm) 0.15s;
+}
+
+.screen-rose.is-visible .rose-spotlight {
+  opacity: 1;
+}
+
+.rose-petal-left,
+.rose-petal-right,
+.rose-petal-mid-left,
+.rose-petal-mid-right {
+  transform-origin: 320px 152px;
+  transition: transform 2.2s var(--ease-calm) 0.35s;
+}
+
+.rose-petal-left {
+  transform: rotate(14deg) scale(0.92);
+}
+.rose-petal-right {
+  transform: rotate(-14deg) scale(0.92);
+}
+.rose-petal-mid-left {
+  transform: rotate(8deg) scale(0.95);
+}
+.rose-petal-mid-right {
+  transform: rotate(-8deg) scale(0.95);
+}
+
+.screen-rose.is-visible .rose-petal-left {
+  transform: rotate(-5deg) scale(1.03);
+}
+.screen-rose.is-visible .rose-petal-right {
+  transform: rotate(5deg) scale(1.03);
+}
+.screen-rose.is-visible .rose-petal-mid-left {
+  transform: rotate(-2.5deg) scale(1.01);
+}
+.screen-rose.is-visible .rose-petal-mid-right {
+  transform: rotate(2.5deg) scale(1.01);
+}
+
+/* ==========================================================================
+   Bölüm 5 Animasyonu: Yeni Yıl Havai Fişekleri, Hafif Konfeti & Parlayan Kalp
+   ========================================================================== */
+
+.firework {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+
+.screen-newyear.is-visible .fw-1 {
+  animation: fireworkBloom 5.4s ease-out infinite;
+}
+.screen-newyear.is-visible .fw-2 {
+  animation: fireworkBloom 6.2s ease-out infinite 1.6s;
+}
+.screen-newyear.is-visible .fw-3 {
+  animation: fireworkBloom 6.8s ease-out infinite 3s;
+}
+
+.confetti {
+  opacity: 0;
+}
+
+.screen-newyear.is-visible .c-1 {
+  animation: confettiFall 7.6s linear infinite;
+}
+.screen-newyear.is-visible .c-2 {
+  animation: confettiFall 8.4s linear infinite 1.5s;
+}
+.screen-newyear.is-visible .c-3 {
+  animation: confettiFall 7.9s linear infinite 0.9s;
+}
+.screen-newyear.is-visible .c-4 {
+  animation: confettiFall 8.8s linear infinite 2.4s;
+}
+.screen-newyear.is-visible .c-5 {
+  animation: confettiFall 9.1s linear infinite 1.1s;
+}
+.screen-newyear.is-visible .c-6 {
+  animation: confettiFall 8.2s linear infinite 3.2s;
+}
+
+.miracle-heart {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.screen-newyear.is-visible .miracle-heart {
+  animation: heartGlow 3.6s ease-in-out infinite;
+}
+
+@keyframes fireworkBloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.32);
+  }
+  20% {
+    opacity: 0.92;
+  }
+  58% {
+    opacity: 0.4;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.16);
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) rotate(0deg);
+  }
+  15% {
+    opacity: 0.65;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(155px) rotate(120deg);
+  }
+}
+
+@keyframes heartGlow {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   Bölüm 6 Animasyonu: Takvim Yaprakları, Kesintisiz Kırmızı İp & Kar Taneleri
+   ========================================================================== */
+
+.red-thread {
+  stroke-dasharray: 980;
+  stroke-dashoffset: 980;
+  transition: stroke-dashoffset 2.7s var(--ease-calm) 0.25s;
+}
+
+.screen-calendar.is-visible .red-thread {
+  stroke-dashoffset: 0;
+}
+
+.snow {
+  opacity: 0;
+}
+
+.screen-calendar.is-visible .s-1 {
+  animation: snowFall 8.2s linear infinite;
+}
+.screen-calendar.is-visible .s-2 {
+  animation: snowFall 9.6s linear infinite 1.4s;
+}
+.screen-calendar.is-visible .s-3 {
+  animation: snowFall 7.8s linear infinite 0.6s;
+}
+.screen-calendar.is-visible .s-4 {
+  animation: snowFall 9.1s linear infinite 2.5s;
+}
+.screen-calendar.is-visible .s-5 {
+  animation: snowFall 8.6s linear infinite 1.1s;
+}
+.screen-calendar.is-visible .s-6 {
+  animation: snowFall 9.8s linear infinite 3.1s;
+}
+.screen-calendar.is-visible .s-7 {
+  animation: snowFall 8.9s linear infinite 2s;
+}
+.screen-calendar.is-visible .s-8 {
+  animation: snowFall 9.4s linear infinite 0.3s;
+}
+
+@keyframes snowFall {
+  0% {
+    opacity: 0;
+    transform: translate(0, -14px);
+  }
+  18% {
+    opacity: 0.72;
+  }
+  82% {
+    opacity: 0.42;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(16px, 210px);
+  }
+}
+
+/* ==========================================================================
+   Bölüm 7 Animasyonu: Birleşen Işık Yolları & Şafak Aydınlığı
+   ========================================================================== */
+
+.light-road {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  transition: stroke-dashoffset 2.4s var(--ease-calm) 0.2s;
+}
+
+.dawn-glow {
+  opacity: 0.14;
+  transition: opacity 2.8s ease 0.4s;
+}
+
+.reunion-beacon {
+  opacity: 0;
+  transition: opacity 1.5s ease 1.45s;
+}
+
+.screen-reunion.is-visible .light-road {
+  stroke-dashoffset: 0;
+}
+
+.screen-reunion.is-visible .dawn-glow {
+  opacity: 0.96;
+}
+
+.screen-reunion.is-visible .reunion-beacon {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Mobil Duyarlılık İnce Ayarları
+   ========================================================================== */
+
+@media (max-width: 480px) {
+  .countdown-unit {
+    min-width: 44px;
+  }
+
+  .countdown-sep {
+    transform: translateY(-6px);
+  }
+
+  .theme-toggle {
+    padding: 6px 10px;
+  }
+
+  .header-controls {
+    gap: 12px;
+  }
+}
+
+/* ==========================================================================
+   Hareket Hassasiyeti Desteği (prefers-reduced-motion)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  /* Hareket azaltıldığında tüm sahneler sakin ve tamamlanmış halinde görünür */
+  html.js-ready .screen[id^="soz-"] .screen-inner,
+  html.js-ready .screen[id^="soz-"]:not(.is-visible) .screen-inner,
+  html.js-ready .screen[id^="soz-"].is-leaving .screen-inner,
+  html.js-ready .screen[id^="soz-"].is-visible .screen-inner,
+  html.js-ready .screen:not(.is-visible) .reveal-item,
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    animation: none;
+  }
+
+  .star-left,
+  .star-right,
+  .wish-chosen {
+    transform: none;
+    opacity: 1;
+  }
+
+  .star-union-halo,
+  .star-union-ring,
+  .star-orbit-left,
+  .star-orbit-right,
+  .destiny-beam,
+  .crown-leaf,
+  .crown-blossom,
+  .crown-spark,
+  .rose-spotlight,
+  .dawn-glow,
+  .reunion-beacon {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hair-line,
+  .crown-stem,
+  .crown-stem-2,
+  .red-thread,
+  .light-road {
+    stroke-dashoffset: 0;
+  }
+
+  .rose-petal-left {
+    transform: rotate(-4deg);
+  }
+  .rose-petal-right {
+    transform: rotate(4deg);
+  }
+  .rose-petal-mid-left,
+  .rose-petal-mid-right {
+    transform: none;
+  }
+
+  .shooting-star,
+  .petal,
+  .wish-orb,
+  .firework,
+  .confetti,
+  .snow {
+    opacity: 0.35;
+  }
+}

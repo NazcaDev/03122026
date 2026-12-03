@@ -1,0 +1,6 @@
+{
+  "name": "Bizim Aralığımız",
+  "description": "2. ayımıza özel, Aralık, kokina, yıldızlar ve 5 Şubat kavuşmamızı anlatan romantik ve statik web hikâyesi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

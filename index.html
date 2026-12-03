@@ -1,0 +1,1277 @@
+<!doctype html>
+<html lang="tr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bizim Aralığımız</title>
+    <meta
+      name="description"
+      content="2. ayımıza özel, Aralık, kokina, yıldızlar ve 5 Şubat kavuşmamızı anlatan romantik ve statik web hikâyesi."
+    />
+    <meta property="og:title" content="Bizim Aralığımız" />
+    <meta
+      property="og:description"
+      content="2. ayımız kutlu olsun. 3 Ekim 2026’dan 5 Şubat 2027’ye uzanan Aralık hikâyemiz."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0b1322" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#hikaye">İçeriğe geç</a>
+
+    <!-- Minimal sağ üst tema değiştirici -->
+    <div class="theme-corner">
+      <button
+        type="button"
+        class="theme-toggle"
+        id="theme-toggle"
+        aria-label="Açık krem temaya geç"
+        aria-pressed="false"
+      >
+        <svg
+          class="theme-icon icon-sun"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2 12h2.2M19.8 12H22M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56" />
+        </svg>
+        <svg
+          class="theme-icon icon-moon"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a8.5 8.5 0 1 0 11 11Z" />
+        </svg>
+        <span class="theme-toggle-text" id="theme-toggle-text">Krem</span>
+      </button>
+    </div>
+
+    <!-- İlerleme noktaları -->
+    <nav class="progress-nav" aria-label="Hikâye bölümleri">
+      <ol class="progress-list">
+        <li>
+          <button
+            type="button"
+            class="progress-dot is-active"
+            data-target="hero"
+            aria-label="Giriş ekranına git"
+            aria-current="step"
+          ></button>
+        </li>
+        <li>
+          <button
+            type="button"
+            class="progress-dot"
+            data-target="soz-1"
+            aria-label="İlk söze git"
+          ></button>
+        </li>
+        <li>
+          <button
+            type="button"
+            class="progress-dot"
+            data-target="soz-2"
+            aria-label="İkinci söze git"
+          ></button>
+        </li>
+        <li>
+          <button
+            type="button"
+            class="progress-dot"
+            data-target="soz-3"
+            aria-label="Üçüncü söze git"
+          ></button>
+        </li>
+        <li>
+          <button
+            type="button"
+            class="progress-dot"
+            data-target="soz-4"
+            aria-label="Dördüncü söze git"
+          ></button>
+        </li>
+        <li>
+          <button
+            type="button"
+            class="progress-dot"
+            data-target="soz-5"
+            aria-label="Beşinci söze git"
+          ></button>
+        </li>
+        <li>
+          <button
+            type="button"
+            class="progress-dot"
+            data-target="soz-6"
+            aria-label="Altıncı söze git"
+          ></button>
+        </li>
+        <li>
+          <button
+            type="button"
+            class="progress-dot"
+            data-target="soz-7"
+            aria-label="Yedinci söze git"
+          ></button>
+        </li>
+      </ol>
+    </nav>
+
+    <main id="hikaye" class="story-main">
+      <!-- ==================== GİRİŞ EKRANI (HERO) ==================== -->
+      <section
+        id="hero"
+        class="screen screen-hero is-visible"
+        aria-labelledby="hero-title"
+      >
+        <div class="screen-inner hero-inner">
+          <!-- İnce kokina ve kış yıldızı amblemi -->
+          <div class="hero-emblem" aria-hidden="true">
+            <svg viewBox="0 0 180 68" width="144" height="54" fill="none">
+              <path
+                d="M18 46 C48 44, 68 38, 90 38 C112 38, 132 44, 162 46"
+                stroke="var(--pine-accent)"
+                stroke-width="1.35"
+                stroke-linecap="round"
+              />
+              <path
+                d="M52 43 C44 33, 32 32, 26 39 C35 45, 45 46, 52 43 Z"
+                fill="var(--pine-leaf)"
+                opacity="0.92"
+              />
+              <path
+                d="M74 40 C66 28, 54 27, 48 35 C58 42, 67 43, 74 40 Z"
+                fill="var(--pine-leaf-soft)"
+                opacity="0.95"
+              />
+              <path
+                d="M128 43 C136 33, 148 32, 154 39 C145 45, 135 46, 128 43 Z"
+                fill="var(--pine-leaf)"
+                opacity="0.92"
+              />
+              <path
+                d="M106 40 C114 28, 126 27, 132 35 C122 42, 113 43, 106 40 Z"
+                fill="var(--pine-leaf-soft)"
+                opacity="0.95"
+              />
+              <circle cx="83" cy="39" r="4.6" fill="var(--kokina)" />
+              <circle cx="97" cy="39" r="4.6" fill="var(--kokina)" />
+              <circle cx="90" cy="32.5" r="5.1" fill="var(--kokina-bright)" />
+              <circle cx="88.5" cy="30.8" r="1.3" fill="var(--cream)" opacity="0.65" />
+              <circle cx="81.8" cy="37.6" r="1.1" fill="var(--cream)" opacity="0.55" />
+              <circle cx="95.8" cy="37.6" r="1.1" fill="var(--cream)" opacity="0.55" />
+              <path
+                d="M90 6 L91.8 13.2 L99 15 L91.8 16.8 L90 24 L88.2 16.8 L81 15 L88.2 13.2 Z"
+                fill="var(--gold)"
+              />
+              <circle cx="62" cy="18" r="1.2" fill="var(--gold)" opacity="0.6" />
+              <circle cx="118" cy="18" r="1.2" fill="var(--gold)" opacity="0.6" />
+            </svg>
+          </div>
+
+          <p class="editorial-meta">
+            <span>3 Ekim 2026</span>
+            <span aria-hidden="true">·</span>
+            <span>Aralık</span>
+            <span aria-hidden="true">·</span>
+            <span>5 Şubat 2027</span>
+          </p>
+
+          <h1 id="hero-title" class="hero-title">2. ayımız kutlu olsun</h1>
+          <p class="hero-lead">
+            Kışın en sakin gecesinde, iki ayrı şehrin ışıkları altında aynı
+            takvime ve aynı kavuşmaya yürüyen küçük hikâyemiz.
+          </p>
+
+          <!-- ZAMAN PANELİ -->
+          <div class="time-panel" role="region" aria-label="Zaman sayacı">
+            <div class="time-block time-block-elapsed">
+              <p class="time-label">
+                3 Ekim 2026’dan beri:
+                <strong
+                  class="elapsed-highlight"
+                  id="elapsed-days-value"
+                  aria-live="polite"
+                >
+                  — gün
+                </strong>
+              </p>
+            </div>
+
+            <div class="time-divider" aria-hidden="true"></div>
+
+            <div class="time-block time-block-countdown">
+              <p class="time-label">
+                Aynı şehirde, aynı anda olacağımız güne:
+              </p>
+
+              <div
+                class="countdown-grid"
+                id="countdown-grid"
+                aria-live="polite"
+                aria-atomic="true"
+              >
+                <div class="countdown-unit">
+                  <span class="countdown-number" id="cd-days">00</span>
+                  <span class="countdown-caption">gün</span>
+                </div>
+                <span class="countdown-sep" aria-hidden="true">:</span>
+                <div class="countdown-unit">
+                  <span class="countdown-number" id="cd-hours">00</span>
+                  <span class="countdown-caption">saat</span>
+                </div>
+                <span class="countdown-sep" aria-hidden="true">:</span>
+                <div class="countdown-unit">
+                  <span class="countdown-number" id="cd-minutes">00</span>
+                  <span class="countdown-caption">dakika</span>
+                </div>
+                <span class="countdown-sep" aria-hidden="true">:</span>
+                <div class="countdown-unit">
+                  <span class="countdown-number" id="cd-seconds">00</span>
+                  <span class="countdown-caption">saniye</span>
+                </div>
+              </div>
+
+              <p
+                class="reunion-celebration"
+                id="countdown-done"
+                hidden
+                aria-live="polite"
+              >
+                Kavuştuk! 🎉
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="scroll-cue"
+            data-target="soz-1"
+            aria-label="İlk söz bölümüne geç"
+          >
+            <span>Hikâyeye başla</span>
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 5v14M6 13l6 6 6-6" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== SÖZ 1: YILDIZLAR & YERYÜZÜ ==================== -->
+      <section
+        id="soz-1"
+        class="screen screen-stars"
+        aria-label="Yazgısı gökte birleşenlerin yeryüzünde ayrılığı olmaz."
+      >
+        <div class="screen-inner">
+          <figure class="scene-stage" aria-hidden="true">
+            <svg
+              class="scene-svg svg-stars"
+              viewBox="0 0 640 280"
+              fill="none"
+              role="presentation"
+            >
+              <defs>
+                <radialGradient id="skyGlow1" cx="50%" cy="42%" r="55%">
+                  <stop offset="0%" stop-color="#e3c282" stop-opacity="0.24" />
+                  <stop offset="100%" stop-color="#0c1627" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="starHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fff4d6" stop-opacity="0.96" />
+                  <stop offset="42%" stop-color="#d8b772" stop-opacity="0.38" />
+                  <stop offset="100%" stop-color="#d8b772" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="destinyBeam" x1="50%" y1="0%" x2="50%" y2="100%">
+                  <stop offset="0%" stop-color="#f8e5bf" stop-opacity="0.42" />
+                  <stop offset="100%" stop-color="#f8e5bf" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="shootGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f9f5ee" stop-opacity="0" />
+                  <stop offset="100%" stop-color="#f6e3ba" stop-opacity="0.95" />
+                </linearGradient>
+              </defs>
+
+              <rect width="640" height="280" rx="16" fill="var(--scene-bg)" />
+              <rect width="640" height="280" rx="16" fill="url(#skyGlow1)" />
+
+              <!-- Arka plan yıldız tarlası -->
+              <g class="starfield">
+                <circle class="twinkle t-1" cx="68" cy="52" r="1.4" fill="#f5efe6" />
+                <circle class="twinkle t-2" cx="122" cy="96" r="1.1" fill="#d8b772" />
+                <circle class="twinkle t-3" cx="164" cy="38" r="1.5" fill="#f5efe6" />
+                <circle class="twinkle t-4" cx="222" cy="72" r="1.1" fill="#f5efe6" />
+                <circle class="twinkle t-2" cx="276" cy="34" r="1.3" fill="#d8b772" />
+                <circle class="twinkle t-1" cx="364" cy="40" r="1.2" fill="#f5efe6" />
+                <circle class="twinkle t-4" cx="426" cy="68" r="1.5" fill="#f5efe6" />
+                <circle class="twinkle t-3" cx="486" cy="38" r="1.2" fill="#d8b772" />
+                <circle class="twinkle t-1" cx="542" cy="88" r="1.4" fill="#f5efe6" />
+                <circle class="twinkle t-2" cx="580" cy="56" r="1.1" fill="#f5efe6" />
+                <circle class="twinkle t-3" cx="96" cy="148" r="1.1" fill="#f5efe6" />
+                <circle class="twinkle t-4" cx="548" cy="152" r="1.2" fill="#d8b772" />
+                <circle class="twinkle t-1" cx="192" cy="166" r="1" fill="#f5efe6" />
+                <circle class="twinkle t-2" cx="462" cy="168" r="1" fill="#f5efe6" />
+              </g>
+
+              <!-- Kayan yıldız -->
+              <g class="shooting-star">
+                <line
+                  x1="114"
+                  y1="34"
+                  x2="206"
+                  y2="76"
+                  stroke="url(#shootGrad)"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+                <circle cx="206" cy="76" r="2.2" fill="#fff7e6" />
+              </g>
+
+              <!-- İki yıldızın gökteki kavuşma izi (yazgı yayı) -->
+              <path
+                class="star-orbit-left"
+                d="M178 96 Q248 76, 320 112"
+                stroke="#e6c47e"
+                stroke-width="1"
+                stroke-dasharray="3 5"
+                stroke-linecap="round"
+              />
+              <path
+                class="star-orbit-right"
+                d="M462 128 Q392 146, 320 112"
+                stroke="#f5efe6"
+                stroke-width="1"
+                stroke-dasharray="3 5"
+                stroke-linecap="round"
+              />
+
+              <!-- Gökten yeryüzüne inen birleşik ışık sütunu -->
+              <polygon
+                class="destiny-beam"
+                points="320,112 372,248 268,248"
+                fill="url(#destinyBeam)"
+              />
+
+              <!-- Birleşince doğan ortak hale -->
+              <circle
+                class="star-union-halo"
+                cx="320"
+                cy="112"
+                r="58"
+                fill="url(#starHalo)"
+              />
+              <circle
+                class="star-union-ring"
+                cx="320"
+                cy="112"
+                r="26"
+                stroke="#f8e5bf"
+                stroke-width="0.9"
+              />
+
+              <!-- Yaklaşan sol parlak yıldız -->
+              <g class="star-pair star-left">
+                <circle cx="320" cy="112" r="16" fill="url(#starHalo)" opacity="0.75" />
+                <path
+                  d="M320 94 L322.8 109.2 L338 112 L322.8 114.8 L320 130 L317.2 114.8 L302 112 L317.2 109.2 Z"
+                  fill="#f8e5bf"
+                />
+              </g>
+
+              <!-- Yaklaşan sağ parlak yıldız -->
+              <g class="star-pair star-right">
+                <circle cx="320" cy="112" r="16" fill="url(#starHalo)" opacity="0.75" />
+                <path
+                  d="M320 97 L322.4 109.6 L335 112 L322.4 114.4 L320 127 L317.6 114.4 L305 112 L317.6 109.6 Z"
+                  fill="#ffffff"
+                />
+              </g>
+
+              <!-- Altta yeryüzü ve tepe silueti -->
+              <path
+                d="M0 242 Q95 212, 196 232 T418 226 Q528 214, 640 238 L640 280 L0 280 Z"
+                fill="var(--horizon-back)"
+              />
+              <path
+                d="M0 256 Q142 230, 290 248 T640 246 L640 280 L0 280 Z"
+                fill="var(--horizon-front)"
+              />
+            </svg>
+          </figure>
+
+          <blockquote class="story-quote reveal-item">
+            “Yazgısı gökte birleşenlerin yeryüzünde ayrılığı olmaz.”
+          </blockquote>
+
+          <p class="transition-kicker reveal-item">
+            Gökten yeryüzüne indiğinde, bir çiçekle karşılaşır.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== SÖZ 2: SAÇTAKİ ÇİÇEK TACI ==================== -->
+      <section
+        id="soz-2"
+        class="screen screen-floral"
+        aria-label="Saçına çiçek taksam sen çiçeği süslersin."
+      >
+        <div class="screen-inner">
+          <figure class="scene-stage" aria-hidden="true">
+            <svg
+              class="scene-svg svg-floral"
+              viewBox="0 0 640 280"
+              fill="none"
+              role="presentation"
+            >
+              <defs>
+                <radialGradient id="floralAura" cx="50%" cy="48%" r="50%">
+                  <stop offset="0%" stop-color="#f7dfc6" stop-opacity="0.34" />
+                  <stop offset="56%" stop-color="#d8b772" stop-opacity="0.14" />
+                  <stop offset="100%" stop-color="#d8b772" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <rect width="640" height="280" rx="16" fill="var(--scene-bg-soft)" />
+
+              <!-- İçten dışa yayılan ışık halkası (sen çiçeği süslersin) -->
+              <circle
+                class="floral-aura-glow"
+                cx="320"
+                cy="142"
+                r="118"
+                fill="url(#floralAura)"
+              />
+              <circle
+                class="floral-ring-outer"
+                cx="320"
+                cy="142"
+                r="94"
+                stroke="#d8b772"
+                stroke-width="1"
+                stroke-dasharray="3 6"
+                opacity="0.65"
+              />
+              <circle
+                class="floral-ring-inner"
+                cx="320"
+                cy="142"
+                r="74"
+                stroke="#f4d5cc"
+                stroke-width="1"
+                opacity="0.45"
+              />
+
+              <!-- Zarif saç dalgası hatları ve üzerine yerleşen ince çizgili çiçek tacı -->
+              <g class="floral-crown" stroke-linecap="round" stroke-linejoin="round">
+                <!-- İnce akışkan saç çizgileri -->
+                <path
+                  class="hair-line"
+                  d="M236 226 C228 176, 240 124, 272 96 C292 78, 348 78, 368 96 C400 124, 412 176, 404 226"
+                  stroke="#e7cfa8"
+                  stroke-width="1.1"
+                  opacity="0.48"
+                />
+                <path
+                  class="hair-line"
+                  d="M254 232 C248 184, 260 144, 286 122 C304 106, 336 106, 354 122 C380 144, 392 184, 386 232"
+                  stroke="#f4dfd2"
+                  stroke-width="0.95"
+                  opacity="0.34"
+                />
+
+                <!-- İnce çizgili çiçek tacı yayı -->
+                <path
+                  class="crown-stem"
+                  d="M228 142 C244 82, 280 58, 320 58 C360 58, 396 82, 412 142"
+                  stroke="#d8b772"
+                  stroke-width="1.5"
+                />
+                <path
+                  class="crown-stem-2"
+                  d="M238 148 C252 94, 284 72, 320 72 C356 72, 388 94, 402 148"
+                  stroke="#93b9a4"
+                  stroke-width="1.2"
+                />
+
+                <!-- Taç yaprakları -->
+                <path
+                  class="crown-leaf"
+                  d="M250 106 C236 96, 234 80, 246 74 C256 82, 258 96, 250 106 Z"
+                  stroke="#9ec4af"
+                  stroke-width="1.2"
+                />
+                <path
+                  class="crown-leaf"
+                  d="M390 106 C404 96, 406 80, 394 74 C384 82, 382 96, 390 106 Z"
+                  stroke="#9ec4af"
+                  stroke-width="1.2"
+                />
+                <path
+                  class="crown-leaf"
+                  d="M286 70 C276 56, 280 42, 294 42 C298 54, 296 64, 286 70 Z"
+                  stroke="#9ec4af"
+                  stroke-width="1.15"
+                />
+                <path
+                  class="crown-leaf"
+                  d="M354 70 C364 56, 360 42, 346 42 C342 54, 344 64, 354 70 Z"
+                  stroke="#9ec4af"
+                  stroke-width="1.15"
+                />
+                <path
+                  class="crown-leaf"
+                  d="M236 138 C222 132, 218 118, 228 112 C236 118, 240 128, 236 138 Z"
+                  stroke="#9ec4af"
+                  stroke-width="1.15"
+                />
+                <path
+                  class="crown-leaf"
+                  d="M404 138 C418 132, 422 118, 412 112 C404 118, 400 128, 404 138 Z"
+                  stroke="#9ec4af"
+                  stroke-width="1.15"
+                />
+
+                <!-- Merkez çiçek -->
+                <g class="crown-blossom b-center" transform="translate(320 62)">
+                  <ellipse cx="0" cy="-12" rx="5.6" ry="9.5" stroke="#f7d7d0" stroke-width="1.25" fill="#f7d7d0" fill-opacity="0.22" />
+                  <ellipse cx="11.2" cy="-3.6" rx="5.6" ry="9.5" transform="rotate(72 11.2 -3.6)" stroke="#f7d7d0" stroke-width="1.25" fill="#f7d7d0" fill-opacity="0.22" />
+                  <ellipse cx="7" cy="9.5" rx="5.6" ry="9.5" transform="rotate(144 7 9.5)" stroke="#f7d7d0" stroke-width="1.25" fill="#f7d7d0" fill-opacity="0.22" />
+                  <ellipse cx="-7" cy="9.5" rx="5.6" ry="9.5" transform="rotate(-144 -7 9.5)" stroke="#f7d7d0" stroke-width="1.25" fill="#f7d7d0" fill-opacity="0.22" />
+                  <ellipse cx="-11.2" cy="-3.6" rx="5.6" ry="9.5" transform="rotate(-72 -11.2 -3.6)" stroke="#f7d7d0" stroke-width="1.25" fill="#f7d7d0" fill-opacity="0.22" />
+                  <circle cx="0" cy="0" r="3.6" fill="#e8c882" />
+                </g>
+
+                <!-- Sol yan çiçek -->
+                <g class="crown-blossom b-side" transform="translate(268 84) scale(0.76)">
+                  <ellipse cx="0" cy="-10.5" rx="5" ry="8.8" stroke="#f8efe5" stroke-width="1.3" fill="#f8efe5" fill-opacity="0.2" />
+                  <ellipse cx="10" cy="-3.2" rx="5" ry="8.8" transform="rotate(72 10 -3.2)" stroke="#f8efe5" stroke-width="1.3" fill="#f8efe5" fill-opacity="0.2" />
+                  <ellipse cx="6.2" cy="8.6" rx="5" ry="8.8" transform="rotate(144 6.2 8.6)" stroke="#f8efe5" stroke-width="1.3" fill="#f8efe5" fill-opacity="0.2" />
+                  <ellipse cx="-6.2" cy="8.6" rx="5" ry="8.8" transform="rotate(-144 -6.2 8.6)" stroke="#f8efe5" stroke-width="1.3" fill="#f8efe5" fill-opacity="0.2" />
+                  <ellipse cx="-10" cy="-3.2" rx="5" ry="8.8" transform="rotate(-72 -10 -3.2)" stroke="#f8efe5" stroke-width="1.3" fill="#f8efe5" fill-opacity="0.2" />
+                  <circle cx="0" cy="0" r="3.1" fill="#d8b772" />
+                </g>
+
+                <!-- Sağ yan çiçek -->
+                <g class="crown-blossom b-side" transform="translate(372 84) scale(0.76)">
+                  <ellipse cx="0" cy="-10.5" rx="5" ry="8.8" stroke="#f8efe5" stroke-width="1.3" fill="#f8efe5" fill-opacity="0.2" />
+                  <ellipse cx="10" cy="-3.2" rx="5" ry="8.8" transform="rotate(72 10 -3.2)" stroke="#f8efe5" stroke-width="1.3" fill="#f8efe5" fill-opacity="0.2" />
+                  <ellipse cx="6.2" cy="8.6" rx="5" ry="8.8" transform="rotate(144 6.2 8.6)" stroke="#f8efe5" stroke-width="1.3" fill="#f8efe5" fill-opacity="0.2" />
+                  <ellipse cx="-6.2" cy="8.6" rx="5" ry="8.8" transform="rotate(-144 -6.2 8.6)" stroke="#f8efe5" stroke-width="1.3" fill="#f8efe5" fill-opacity="0.2" />
+                  <ellipse cx="-10" cy="-3.2" rx="5" ry="8.8" transform="rotate(-72 -10 -3.2)" stroke="#f8efe5" stroke-width="1.3" fill="#f8efe5" fill-opacity="0.2" />
+                  <circle cx="0" cy="0" r="3.1" fill="#d8b772" />
+                </g>
+
+                <!-- Taçtan parlayan ince ışık noktaları -->
+                <circle class="crown-spark" cx="320" cy="40" r="1.6" fill="#f8e5bf" />
+                <circle class="crown-spark" cx="254" cy="64" r="1.3" fill="#f7d7d0" />
+                <circle class="crown-spark" cx="386" cy="64" r="1.3" fill="#f7d7d0" />
+              </g>
+
+              <!-- Süzülen yumuşak pembe ve krem yapraklar -->
+              <g class="floating-petals">
+                <path class="petal p-1" d="M104 24 C112 20, 120 28, 114 36 C108 40, 100 32, 104 24 Z" fill="#f2c8c8" />
+                <path class="petal p-2" d="M184 18 C191 16, 198 24, 192 31 C186 34, 180 26, 184 18 Z" fill="#f7efe5" />
+                <path class="petal p-3" d="M446 22 C454 18, 462 26, 456 34 C450 38, 442 30, 446 22 Z" fill="#f2c8c8" />
+                <path class="petal p-4" d="M524 44 C532 40, 539 48, 533 55 C527 59, 520 51, 524 44 Z" fill="#f7efe5" />
+                <path class="petal p-5" d="M148 96 C154 92, 162 98, 156 106 C150 109, 144 102, 148 96 Z" fill="#eec0c4" />
+                <path class="petal p-6" d="M488 112 C494 108, 502 114, 496 122 C490 125, 484 118, 488 112 Z" fill="#f7efe5" />
+              </g>
+            </svg>
+          </figure>
+
+          <blockquote class="story-quote reveal-item">
+            “Saçına çiçek taksam sen çiçeği süslersin.”
+          </blockquote>
+
+          <p class="transition-kicker reveal-item">
+            Çiçek açtı; dilek oldu, kokina oldu.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== SÖZ 3: KOKİNA VE TEK DİLEK ==================== -->
+      <section
+        id="soz-3"
+        class="screen screen-kokina"
+        aria-label="Kokinalar dilek çiçeğidir ama ben dilek tutmam; tek dileğim sendin."
+      >
+        <div class="screen-inner">
+          <figure class="scene-stage" aria-hidden="true">
+            <svg
+              class="scene-svg svg-kokina"
+              viewBox="0 0 640 280"
+              fill="none"
+              role="presentation"
+            >
+              <defs>
+                <radialGradient id="wishSteadyGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fff4d6" stop-opacity="0.98" />
+                  <stop offset="36%" stop-color="#e3b679" stop-opacity="0.46" />
+                  <stop offset="72%" stop-color="#c9364f" stop-opacity="0.14" />
+                  <stop offset="100%" stop-color="#d8b772" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="wishSmallGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#f8e3ba" stop-opacity="0.88" />
+                  <stop offset="100%" stop-color="#f8e3ba" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <rect width="640" height="280" rx="16" fill="var(--scene-bg-pine)" />
+
+              <!-- Gökyüzüne yükselen ve dağılan diğer dilek ışıkları -->
+              <g class="rising-wishes">
+                <circle class="wish-orb w-1" cx="144" cy="214" r="7" fill="url(#wishSmallGlow)" />
+                <circle class="wish-orb w-2" cx="212" cy="226" r="8" fill="url(#wishSmallGlow)" />
+                <circle class="wish-orb w-3" cx="268" cy="206" r="6" fill="url(#wishSmallGlow)" />
+                <circle class="wish-orb w-4" cx="372" cy="216" r="7.5" fill="url(#wishSmallGlow)" />
+                <circle class="wish-orb w-5" cx="436" cy="224" r="6.5" fill="url(#wishSmallGlow)" />
+                <circle class="wish-orb w-6" cx="496" cy="204" r="7" fill="url(#wishSmallGlow)" />
+              </g>
+
+              <!-- Diğerlerinden ayrılıp ortada sabit kalan tek dilek ışığı -->
+              <g class="wish-chosen">
+                <circle cx="320" cy="84" r="46" fill="url(#wishSteadyGlow)" />
+                <circle cx="320" cy="84" r="18" stroke="#f2d59b" stroke-width="0.9" opacity="0.55" />
+                <path
+                  d="M320 71 L322 82 L333 84 L322 86 L320 97 L318 86 L307 84 L318 82 Z"
+                  fill="#fff7e2"
+                />
+                <circle cx="320" cy="84" r="4.2" fill="#ffffff" />
+              </g>
+
+              <!-- Sol kokina dalı ve kırmızı meyve salkımları -->
+              <g class="kokina-branch kokina-left">
+                <path
+                  d="M24 278 C88 242, 160 214, 248 204"
+                  stroke="#275240"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+                <path d="M96 242 C80 224, 86 206, 106 202 C112 218, 108 232, 96 242 Z" fill="#1e4435" />
+                <path d="M138 226 C126 208, 136 190, 156 188 C160 206, 152 218, 138 226 Z" fill="#255442" />
+                <path d="M184 214 C176 196, 190 182, 208 186 C208 202, 198 210, 184 214 Z" fill="#1e4435" />
+                <path d="M224 206 C220 190, 234 180, 248 188 C246 200, 236 206, 224 206 Z" fill="#255442" />
+                <path d="M124 236 C138 248, 158 248, 168 236 C154 226, 138 228, 124 236 Z" fill="#1a3a2d" />
+                <path d="M174 220 C190 232, 210 230, 220 218 C204 210, 188 212, 174 220 Z" fill="#255442" />
+                <!-- Kokina kırmızı meyveleri -->
+                <circle cx="152" cy="215" r="7.2" fill="#a81d34" />
+                <circle cx="165" cy="219" r="6.6" fill="#c72842" />
+                <circle cx="159" cy="206" r="7" fill="#df3d57" />
+                <circle cx="216" cy="204" r="6.2" fill="#c72842" />
+                <circle cx="227" cy="209" r="5.6" fill="#a81d34" />
+                <circle cx="222" cy="196" r="5.4" fill="#df3d57" />
+                <circle cx="157" cy="204" r="1.6" fill="#fff5ef" opacity="0.65" />
+                <circle cx="150" cy="213" r="1.4" fill="#fff5ef" opacity="0.55" />
+                <circle cx="220" cy="194" r="1.2" fill="#fff5ef" opacity="0.6" />
+              </g>
+
+              <!-- Sağ kokina dalı ve kırmızı meyve salkımları -->
+              <g class="kokina-branch kokina-right">
+                <path
+                  d="M616 278 C552 242, 480 214, 392 204"
+                  stroke="#275240"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+                <path d="M544 242 C560 224, 554 206, 534 202 C528 218, 532 232, 544 242 Z" fill="#1e4435" />
+                <path d="M502 226 C514 208, 504 190, 484 188 C480 206, 488 218, 502 226 Z" fill="#255442" />
+                <path d="M456 214 C464 196, 450 182, 432 186 C432 202, 442 210, 456 214 Z" fill="#1e4435" />
+                <path d="M416 206 C420 190, 406 180, 392 188 C394 200, 404 206, 416 206 Z" fill="#255442" />
+                <path d="M516 236 C502 248, 482 248, 472 236 C486 226, 502 228, 516 236 Z" fill="#1a3a2d" />
+                <path d="M466 220 C450 232, 430 230, 420 218 C436 210, 452 212, 466 220 Z" fill="#255442" />
+                <!-- Kokina kırmızı meyveleri -->
+                <circle cx="488" cy="215" r="7.2" fill="#a81d34" />
+                <circle cx="475" cy="219" r="6.6" fill="#c72842" />
+                <circle cx="481" cy="206" r="7" fill="#df3d57" />
+                <circle cx="424" cy="204" r="6.2" fill="#c72842" />
+                <circle cx="413" cy="209" r="5.6" fill="#a81d34" />
+                <circle cx="418" cy="196" r="5.4" fill="#df3d57" />
+                <circle cx="479" cy="204" r="1.6" fill="#fff5ef" opacity="0.65" />
+                <circle cx="486" cy="213" r="1.4" fill="#fff5ef" opacity="0.55" />
+                <circle cx="416" cy="194" r="1.2" fill="#fff5ef" opacity="0.6" />
+              </g>
+            </svg>
+          </figure>
+
+          <blockquote class="story-quote reveal-item">
+            “Kokinalar dilek çiçeğidir ama ben dilek tutmam; tek dileğim sendin.”
+          </blockquote>
+
+          <p class="story-note reveal-item">
+            Kokina, kışın ortasında kırmızısıyla nasıl hayat verirse; sen de
+            benim Aralık’ıma öyle renk verdin.
+          </p>
+
+          <p class="transition-kicker reveal-item">
+            Dileklerin arasından tek bir gül seçilir.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== SÖZ 4: ONCA İNSANIN İÇİNDE TEK GÜL ==================== -->
+      <section
+        id="soz-4"
+        class="screen screen-rose"
+        aria-label="Sen de bu gül gibisin. Onca insanın içinde tek ve eşsiz."
+      >
+        <div class="screen-inner">
+          <figure class="scene-stage" aria-hidden="true">
+            <svg
+              class="scene-svg svg-rose"
+              viewBox="0 0 640 280"
+              fill="none"
+              role="presentation"
+            >
+              <defs>
+                <linearGradient id="spotCone" x1="50%" y1="0%" x2="50%" y2="100%">
+                  <stop offset="0%" stop-color="#f8e5bf" stop-opacity="0.4" />
+                  <stop offset="58%" stop-color="#f8e5bf" stop-opacity="0.14" />
+                  <stop offset="100%" stop-color="#f8e5bf" stop-opacity="0" />
+                </linearGradient>
+                <radialGradient id="roseHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#e3425d" stop-opacity="0.34" />
+                  <stop offset="100%" stop-color="#e3425d" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <rect width="640" height="280" rx="16" fill="var(--scene-bg)" />
+
+              <!-- Arka planda iki katmanlı soluk insan siluetleri -->
+              <g class="crowd-silhouettes" fill="var(--silhouette-fill)">
+                <!-- Arka uzak sıra -->
+                <g opacity="0.2">
+                  <circle cx="44" cy="176" r="11" />
+                  <path d="M22 280 C22 232, 66 232, 66 280 Z" />
+                  <circle cx="114" cy="170" r="11.5" />
+                  <path d="M90 280 C90 226, 138 226, 138 280 Z" />
+                  <circle cx="182" cy="178" r="11" />
+                  <path d="M160 280 C160 232, 204 232, 204 280 Z" />
+                  <circle cx="242" cy="182" r="10.5" />
+                  <path d="M220 280 C220 236, 264 236, 264 280 Z" />
+                  <circle cx="398" cy="182" r="10.5" />
+                  <path d="M376 280 C376 236, 420 236, 420 280 Z" />
+                  <circle cx="458" cy="178" r="11" />
+                  <path d="M436 280 C436 232, 480 232, 480 280 Z" />
+                  <circle cx="526" cy="170" r="11.5" />
+                  <path d="M502 280 C502 226, 550 226, 550 280 Z" />
+                  <circle cx="596" cy="176" r="11" />
+                  <path d="M574 280 C574 232, 618 232, 618 280 Z" />
+                </g>
+                <!-- Ön yakın sıra -->
+                <g opacity="0.34">
+                  <circle cx="78" cy="190" r="13.5" />
+                  <path d="M50 280 C50 234, 106 234, 106 280 Z" />
+                  <circle cx="148" cy="184" r="14" />
+                  <path d="M118 280 C118 228, 178 228, 178 280 Z" />
+                  <circle cx="212" cy="194" r="12.5" />
+                  <path d="M186 280 C186 238, 238 238, 238 280 Z" />
+                  <circle cx="428" cy="194" r="12.5" />
+                  <path d="M402 280 C402 238, 454 238, 454 280 Z" />
+                  <circle cx="492" cy="184" r="14" />
+                  <path d="M462 280 C462 228, 522 228, 522 280 Z" />
+                  <circle cx="562" cy="190" r="13.5" />
+                  <path d="M534 280 C534 234, 590 234, 590 280 Z" />
+                </g>
+              </g>
+
+              <!-- Ortadaki tek gülün üzerine düşen spot ışığı -->
+              <polygon
+                class="rose-spotlight"
+                points="288,0 352,0 444,280 196,280"
+                fill="url(#spotCone)"
+              />
+
+              <!-- Gülün çevresindeki sıcak hale -->
+              <circle class="rose-aura" cx="320" cy="130" r="68" fill="url(#roseHalo)" />
+
+              <!-- Tek ve eşsiz kırmızı gül -->
+              <g class="rose-figure">
+                <!-- Gövde ve koyu yeşil yapraklar -->
+                <path
+                  d="M320 154 C318 192, 322 228, 320 264"
+                  stroke="#2b5d49"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M319 206 C298 196, 286 200, 280 212 C294 220, 310 216, 319 206 Z"
+                  fill="#244f3d"
+                />
+                <path
+                  d="M321 224 C342 212, 354 216, 360 228 C346 236, 330 232, 321 224 Z"
+                  fill="#2c604b"
+                />
+                <!-- Çanak yapraklar -->
+                <path d="M320 156 C304 162, 296 156, 294 148 C304 148, 314 150, 320 156 Z" fill="#2c604b" />
+                <path d="M320 156 C336 162, 344 156, 346 148 C336 148, 326 150, 320 156 Z" fill="#2c604b" />
+
+                <!-- Hafifçe açılan dış yapraklar -->
+                <g class="rose-petals-outer">
+                  <path
+                    class="rose-petal-left"
+                    d="M320 150 C284 148, 272 118, 290 98 C302 104, 314 126, 320 150 Z"
+                    fill="#871428"
+                  />
+                  <path
+                    class="rose-petal-right"
+                    d="M320 150 C356 148, 368 118, 350 98 C338 104, 326 126, 320 150 Z"
+                    fill="#871428"
+                  />
+                </g>
+
+                <!-- Hafifçe açılan orta yapraklar -->
+                <g class="rose-petals-mid">
+                  <path
+                    class="rose-petal-mid-left"
+                    d="M320 150 C292 144, 288 108, 307 94 C318 102, 322 126, 320 150 Z"
+                    fill="#b32039"
+                  />
+                  <path
+                    class="rose-petal-mid-right"
+                    d="M320 150 C348 144, 352 108, 333 94 C322 102, 318 126, 320 150 Z"
+                    fill="#c72843"
+                  />
+                </g>
+
+                <!-- Gül gonca merkezi -->
+                <g class="rose-petals-core">
+                  <path
+                    d="M320 148 C302 140, 302 110, 320 98 C338 110, 338 140, 320 148 Z"
+                    fill="#df3c57"
+                  />
+                  <path
+                    d="M313 116 C315 107, 326 107, 327 116 C327 124, 316 127, 312 120"
+                    stroke="#fad0d8"
+                    stroke-width="1.35"
+                    stroke-linecap="round"
+                    opacity="0.75"
+                  />
+                </g>
+              </g>
+            </svg>
+          </figure>
+
+          <blockquote class="story-quote reveal-item">
+            “Sen de bu gül gibisin. Onca insanın içinde tek ve eşsiz.”
+          </blockquote>
+
+          <p class="transition-kicker reveal-item">
+            Tek ve eşsiz olan, mucize diye beklenendir.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== SÖZ 5: YENİ YIL VE MUCİZE ==================== -->
+      <section
+        id="soz-5"
+        class="screen screen-newyear"
+        aria-label="Milyonlarca insan yeni yıldan mucize beklerken ben mucizemi çoktan bulmuşum."
+      >
+        <div class="screen-inner">
+          <figure class="scene-stage" aria-hidden="true">
+            <svg
+              class="scene-svg svg-newyear"
+              viewBox="0 0 640 280"
+              fill="none"
+              role="presentation"
+            >
+              <defs>
+                <radialGradient id="heartBeacon" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#f26b7f" stop-opacity="0.9" />
+                  <stop offset="46%" stop-color="#d8b772" stop-opacity="0.34" />
+                  <stop offset="100%" stop-color="#d8b772" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <rect width="640" height="280" rx="16" fill="var(--scene-bg)" />
+
+              <!-- Gökyüzünde yeni yıl havai fişekleri -->
+              <g class="firework fw-1" transform="translate(158 76)" stroke="#e6c47e" stroke-width="1.3" stroke-linecap="round">
+                <line x1="0" y1="-10" x2="0" y2="-32" />
+                <line x1="0" y1="10" x2="0" y2="32" />
+                <line x1="-10" y1="0" x2="-32" y2="0" />
+                <line x1="10" y1="0" x2="32" y2="0" />
+                <line x1="-7" y1="-7" x2="-23" y2="-23" />
+                <line x1="7" y1="-7" x2="23" y2="-23" />
+                <line x1="-7" y1="7" x2="-23" y2="23" />
+                <line x1="7" y1="7" x2="23" y2="23" />
+                <circle cx="0" cy="-36" r="1.4" fill="#fff4d6" stroke="none" />
+                <circle cx="36" cy="0" r="1.4" fill="#fff4d6" stroke="none" />
+                <circle cx="-36" cy="0" r="1.4" fill="#fff4d6" stroke="none" />
+              </g>
+
+              <g class="firework fw-2" transform="translate(476 68)" stroke="#f2c4bc" stroke-width="1.25" stroke-linecap="round">
+                <line x1="0" y1="-9" x2="0" y2="-30" />
+                <line x1="0" y1="9" x2="0" y2="30" />
+                <line x1="-9" y1="0" x2="-30" y2="0" />
+                <line x1="9" y1="0" x2="30" y2="0" />
+                <line x1="-6" y1="-6" x2="-21" y2="-21" />
+                <line x1="6" y1="-6" x2="21" y2="-21" />
+                <line x1="-6" y1="6" x2="-21" y2="21" />
+                <line x1="6" y1="6" x2="21" y2="21" />
+                <circle cx="0" cy="-34" r="1.3" fill="#fff4d6" stroke="none" />
+                <circle cx="24" cy="-24" r="1.2" fill="#f2c4bc" stroke="none" />
+              </g>
+
+              <g class="firework fw-3" transform="translate(324 52)" stroke="#f6e3ba" stroke-width="1.15" stroke-linecap="round">
+                <line x1="0" y1="-8" x2="0" y2="-24" />
+                <line x1="0" y1="8" x2="0" y2="24" />
+                <line x1="-8" y1="0" x2="-24" y2="0" />
+                <line x1="8" y1="0" x2="24" y2="0" />
+                <line x1="-6" y1="-6" x2="-17" y2="-17" />
+                <line x1="6" y1="-6" x2="17" y2="-17" />
+                <line x1="-6" y1="6" x2="-17" y2="17" />
+                <line x1="6" y1="6" x2="17" y2="17" />
+              </g>
+
+              <!-- Hafif yeni yıl konfeti taneleri -->
+              <g class="confetti-group">
+                <rect class="confetti c-1" x="110" y="38" width="4" height="7" rx="1.5" fill="#e6c47e" />
+                <rect class="confetti c-2" x="230" y="32" width="4" height="6" rx="1.5" fill="#f5efe6" />
+                <rect class="confetti c-3" x="394" y="36" width="4" height="7" rx="1.5" fill="#e6c47e" />
+                <rect class="confetti c-4" x="528" y="46" width="4" height="6" rx="1.5" fill="#e88a9a" />
+                <circle class="confetti c-5" cx="276" cy="60" r="2.1" fill="#e6c47e" />
+                <circle class="confetti c-6" cx="426" cy="84" r="2" fill="#f5efe6" />
+              </g>
+
+              <!-- Gökyüzünü izleyen soluk kalabalık siluetleri -->
+              <g class="newyear-crowd" fill="var(--silhouette-fill)">
+                <g opacity="0.22">
+                  <circle cx="32" cy="208" r="10.5" />
+                  <path d="M12 280 C12 242, 52 242, 52 280 Z" />
+                  <circle cx="84" cy="204" r="11" />
+                  <path d="M62 280 C62 238, 106 238, 106 280 Z" />
+                  <circle cx="136" cy="210" r="10.5" />
+                  <path d="M116 280 C116 244, 156 244, 156 280 Z" />
+                  <circle cx="188" cy="206" r="11" />
+                  <path d="M166 280 C166 240, 210 240, 210 280 Z" />
+                  <circle cx="242" cy="212" r="10.5" />
+                  <path d="M222 280 C222 244, 262 244, 262 280 Z" />
+                </g>
+                <g opacity="0.22">
+                  <circle cx="398" cy="212" r="10.5" />
+                  <path d="M378 280 C378 244, 418 244, 418 280 Z" />
+                  <circle cx="452" cy="206" r="11" />
+                  <path d="M430 280 C430 240, 474 240, 474 280 Z" />
+                  <circle cx="504" cy="210" r="10.5" />
+                  <path d="M484 280 C484 244, 524 244, 524 280 Z" />
+                  <circle cx="556" cy="204" r="11" />
+                  <path d="M534 280 C534 238, 578 238, 578 280 Z" />
+                  <circle cx="608" cy="208" r="10.5" />
+                  <path d="M588 280 C588 242, 628 242, 628 280 Z" />
+                </g>
+                <g opacity="0.34">
+                  <circle cx="60" cy="220" r="11.5" />
+                  <path d="M36 280 C36 248, 84 248, 84 280 Z" />
+                  <circle cx="114" cy="216" r="12" />
+                  <path d="M88 280 C88 244, 140 244, 140 280 Z" />
+                  <circle cx="168" cy="222" r="11.5" />
+                  <path d="M144 280 C144 250, 192 250, 192 280 Z" />
+                  <circle cx="222" cy="218" r="11.5" />
+                  <path d="M198 280 C198 246, 246 246, 246 280 Z" />
+                  <circle cx="418" cy="218" r="11.5" />
+                  <path d="M394 280 C394 246, 442 246, 442 280 Z" />
+                  <circle cx="472" cy="222" r="11.5" />
+                  <path d="M448 280 C448 250, 496 250, 496 280 Z" />
+                  <circle cx="526" cy="216" r="12" />
+                  <path d="M500 280 C500 244, 552 244, 552 280 Z" />
+                  <circle cx="580" cy="220" r="11.5" />
+                  <path d="M556 280 C556 248, 604 248, 604 280 Z" />
+                </g>
+              </g>
+
+              <!-- Kalabalığın tam ortasında çoktan bulunmuş sıcak parlayan kalp -->
+              <g class="miracle-heart">
+                <circle cx="320" cy="210" r="58" fill="url(#heartBeacon)" />
+                <circle class="heart-ring" cx="320" cy="210" r="28" stroke="#f5d5a6" stroke-width="0.9" opacity="0.45" />
+                <path
+                  d="M320 227 C320 227, 301 213.5, 301 202.5 C301 196.2, 306 191.5, 312 191.5 C315.8 191.5, 318.8 193.8, 320 196.8 C321.2 193.8, 324.2 191.5, 328 191.5 C334 191.5, 339 196.2, 339 202.5 C339 213.5, 320 227, 320 227 Z"
+                  fill="#e34560"
+                />
+                <path
+                  d="M311.5 199 C310 200.5, 309.5 202.8, 310 205"
+                  stroke="#ffeae8"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  opacity="0.75"
+                />
+              </g>
+            </svg>
+          </figure>
+
+          <blockquote class="story-quote reveal-item">
+            “Milyonlarca insan yeni yıldan mucize beklerken ben mucizemi çoktan
+            bulmuşum.”
+          </blockquote>
+
+          <p class="transition-kicker reveal-item">
+            Mucize bulunduysa takvimler anlam kazanır.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== SÖZ 6: TAKVİM & ARALIKSIZ ==================== -->
+      <section
+        id="soz-6"
+        class="screen screen-calendar"
+        aria-label="Ekimli kasımlı değil, aralıksız seviyorum seni."
+      >
+        <div class="screen-inner">
+          <figure class="scene-stage" aria-hidden="true">
+            <svg
+              class="scene-svg svg-calendar"
+              viewBox="0 0 640 280"
+              fill="none"
+              role="presentation"
+            >
+              <defs>
+                <radialGradient id="winterLight" cx="50%" cy="18%" r="68%">
+                  <stop offset="0%" stop-color="#f5efe6" stop-opacity="0.18" />
+                  <stop offset="100%" stop-color="#f5efe6" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <rect width="640" height="280" rx="16" fill="var(--scene-bg-soft)" />
+              <rect width="640" height="280" rx="16" fill="url(#winterLight)" />
+
+              <!-- Hafif kar taneleri -->
+              <g class="snow-layer" fill="#f5efe6">
+                <circle class="snow s-1" cx="72" cy="34" r="1.8" />
+                <circle class="snow s-2" cx="152" cy="18" r="1.4" />
+                <circle class="snow s-3" cx="242" cy="28" r="2" />
+                <circle class="snow s-4" cx="348" cy="20" r="1.5" />
+                <circle class="snow s-5" cx="446" cy="30" r="1.9" />
+                <circle class="snow s-6" cx="548" cy="22" r="1.5" />
+                <circle class="snow s-7" cx="592" cy="52" r="1.3" />
+                <circle class="snow s-8" cx="104" cy="64" r="1.3" />
+              </g>
+
+              <!-- Ekim takvim yaprağı -->
+              <g class="cal-leaf cal-oct" transform="translate(88 92)">
+                <rect width="128" height="124" rx="10" fill="var(--cal-surface)" stroke="var(--cal-border)" stroke-width="1.2" />
+                <path d="M0 10 C0 4.5 4.5 0 10 0 H118 C123.5 0 128 4.5 128 10 V32 H0 Z" fill="var(--cal-header)" />
+                <text x="64" y="21" text-anchor="middle" fill="var(--cal-header-text)" font-size="11" font-weight="600" letter-spacing="1.6">EKİM</text>
+                <text x="64" y="80" text-anchor="middle" fill="var(--cal-num)" font-family="Georgia, serif" font-size="34">03</text>
+                <text x="64" y="104" text-anchor="middle" fill="var(--cal-sub)" font-size="10">2026</text>
+              </g>
+
+              <!-- Kasım takvim yaprağı -->
+              <g class="cal-leaf cal-nov" transform="translate(256 92)">
+                <rect width="128" height="124" rx="10" fill="var(--cal-surface)" stroke="var(--cal-border)" stroke-width="1.2" />
+                <path d="M0 10 C0 4.5 4.5 0 10 0 H118 C123.5 0 128 4.5 128 10 V32 H0 Z" fill="var(--cal-header)" />
+                <text x="64" y="21" text-anchor="middle" fill="var(--cal-header-text)" font-size="11" font-weight="600" letter-spacing="1.6">KASIM</text>
+                <text x="64" y="80" text-anchor="middle" fill="var(--cal-num)" font-family="Georgia, serif" font-size="34">03</text>
+                <text x="64" y="104" text-anchor="middle" fill="var(--cal-sub)" font-size="10">2026</text>
+              </g>
+
+              <!-- Aralık takvim yaprağı -->
+              <g class="cal-leaf cal-dec" transform="translate(424 92)">
+                <rect width="128" height="124" rx="10" fill="var(--cal-surface)" stroke="var(--kokina-bright)" stroke-width="1.4" />
+                <path d="M0 10 C0 4.5 4.5 0 10 0 H118 C123.5 0 128 4.5 128 10 V32 H0 Z" fill="var(--kokina)" />
+                <text x="64" y="21" text-anchor="middle" fill="#f9f5ee" font-size="11" font-weight="600" letter-spacing="1.6">ARALIK</text>
+                <text x="64" y="80" text-anchor="middle" fill="var(--cal-num)" font-family="Georgia, serif" font-size="34">03</text>
+                <text x="64" y="104" text-anchor="middle" fill="var(--kokina-soft)" font-size="10">aralıksız</text>
+              </g>
+
+              <!-- Üç ayın üzerinden kesintisiz geçen kırmızı ip ve kalp çizgisi -->
+              <path
+                class="red-thread"
+                d="M28 178 C98 178, 128 148, 174 152 C222 156, 250 188, 314 162 C360 144, 412 134, 456 124 C484 118, 502 88, 492 66 C485 52, 466 54, 466 70 C466 54, 447 52, 440 66 C430 88, 466 116, 496 132 C536 154, 572 154, 616 144"
+                stroke="#e03d58"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                fill="none"
+              />
+            </svg>
+          </figure>
+
+          <blockquote class="story-quote reveal-item">
+            “Ekimli kasımlı değil, aralıksız seviyorum seni.”
+          </blockquote>
+
+          <p class="story-note reveal-item">
+            Aramızda şehirler var ama aynı takvimi, aynı ayı ve aynı geleceği
+            paylaşıyoruz.
+          </p>
+
+          <p class="transition-kicker reveal-item">
+            Aralıksız sevgi, sabırla kavuşmaya yürür.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== SÖZ 7: SABIR, ŞAFAK VE 5 ŞUBAT ==================== -->
+      <section
+        id="soz-7"
+        class="screen screen-reunion"
+        aria-label="Sabırla beklediklerimize hayırla kavuştuğumuz bir yıl olsun."
+      >
+        <div class="screen-inner">
+          <figure class="scene-stage" aria-hidden="true">
+            <svg
+              class="scene-svg svg-reunion"
+              viewBox="0 0 640 280"
+              fill="none"
+              role="presentation"
+            >
+              <defs>
+                <radialGradient id="dawnHorizon" cx="50%" cy="76%" r="58%">
+                  <stop offset="0%" stop-color="#f7cfa6" stop-opacity="0.78" />
+                  <stop offset="42%" stop-color="#d88f79" stop-opacity="0.34" />
+                  <stop offset="100%" stop-color="#0d172a" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="pathLeftGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#d8b772" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#fff0cc" stop-opacity="0.98" />
+                </linearGradient>
+                <linearGradient id="pathRightGrad" x1="100%" y1="100%" x2="0%" y2="0%">
+                  <stop offset="0%" stop-color="#df3c57" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="#fff0cc" stop-opacity="0.98" />
+                </linearGradient>
+              </defs>
+
+              <rect width="640" height="280" rx="16" fill="var(--scene-bg)" />
+
+              <!-- Ufukta beliren şafak aydınlığı -->
+              <rect
+                class="dawn-glow"
+                width="640"
+                height="280"
+                rx="16"
+                fill="url(#dawnHorizon)"
+              />
+
+              <!-- Üst gökyüzünde birkaç sakin yıldız -->
+              <circle cx="116" cy="50" r="1.2" fill="#f5efe6" opacity="0.6" />
+              <circle cx="212" cy="34" r="1.1" fill="#f5efe6" opacity="0.5" />
+              <circle cx="438" cy="38" r="1.2" fill="#f5efe6" opacity="0.55" />
+              <circle cx="536" cy="56" r="1.1" fill="#f5efe6" opacity="0.6" />
+
+              <!-- İki ayrı gece şehir silueti -->
+              <g fill="var(--city-fill)">
+                <path
+                  d="M0 280 V192 H26 V174 H54 V200 H76 V164 H104 V196 H128 V178 H154 V212 H190 V280 Z"
+                />
+                <path
+                  d="M450 280 V212 H486 V178 H512 V196 H536 V164 H564 V200 H586 V174 H614 V192 H640 V280 Z"
+                />
+              </g>
+
+              <!-- Küçük şehir pencere ışıkları -->
+              <g fill="#e6c47e" opacity="0.68">
+                <rect x="34" y="184" width="3" height="4" />
+                <rect x="42" y="192" width="3" height="4" />
+                <rect x="84" y="176" width="3" height="4" />
+                <rect x="92" y="186" width="3" height="4" />
+                <rect x="136" y="188" width="3" height="4" />
+                <rect x="496" y="188" width="3" height="4" />
+                <rect x="546" y="176" width="3" height="4" />
+                <rect x="554" y="186" width="3" height="4" />
+                <rect x="596" y="184" width="3" height="4" />
+              </g>
+
+              <!-- Ufuk çizgisi -->
+              <line x1="0" y1="214" x2="640" y2="214" stroke="#f2d5b2" stroke-opacity="0.24" stroke-width="1" />
+
+              <!-- İki ayrı şehirden gelip merkezde birleşen iki ışık yolu -->
+              <path
+                class="light-road road-left"
+                d="M72 266 C148 250, 224 228, 320 202"
+                stroke="url(#pathLeftGrad)"
+                stroke-width="2.8"
+                stroke-linecap="round"
+              />
+              <path
+                class="light-road road-right"
+                d="M568 266 C492 250, 416 228, 320 202"
+                stroke="url(#pathRightGrad)"
+                stroke-width="2.8"
+                stroke-linecap="round"
+              />
+
+              <!-- Birleşme noktası ve 5 Şubat vurgusu -->
+              <g class="reunion-beacon">
+                <circle cx="320" cy="202" r="28" fill="#ffe7ba" opacity="0.24" />
+                <circle cx="320" cy="202" r="12" stroke="#ffe7ba" stroke-width="0.9" opacity="0.6" />
+                <circle cx="320" cy="202" r="5" fill="#fff9eb" />
+                <text
+                  x="320"
+                  y="144"
+                  text-anchor="middle"
+                  fill="#fff4de"
+                  font-family="Georgia, serif"
+                  font-size="17"
+                  letter-spacing="2.6"
+                >
+                  5 ŞUBAT
+                </text>
+              </g>
+            </svg>
+          </figure>
+
+          <blockquote class="story-quote reveal-item">
+            “Sabırla beklediklerimize hayırla kavuştuğumuz bir yıl olsun.”
+          </blockquote>
+
+          <p class="story-note reveal-item">
+            5 Şubat, sadece bir tarih değil; aynı şehirde nefes alacağımız ilk
+            gün.
+          </p>
+
+          <!-- Kavuşma geri sayımına canlı gönderme -->
+          <p
+            class="reunion-countdown-echo reveal-item"
+            id="reunion-echo"
+            aria-live="polite"
+          >
+            5 Şubat 2027’ye kalan: —
+          </p>
+
+          <p class="closing-line reveal-item">
+            5 Şubat’ta aynı şehirde, aynı sokakta, aynı anda…
+          </p>
+
+          <footer class="story-footer reveal-item">
+            <button
+              type="button"
+              class="back-to-top"
+              data-target="hero"
+              aria-label="Sayfanın başına dön"
+            >
+              Başa dön
+            </button>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
